@@ -28,6 +28,25 @@
   })();
   const savePrefs = () => { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch { /* */ } };
 
+  // ---- full-screen fix for iPhone Home Screen apps ------------------------------------
+  // iOS draws the page from the very top of the screen (under the status bar) but makes it shorter than
+  // the screen, leaving a blank band at the bottom. Measure that shortfall and stretch the map over it.
+  function fixStandaloneHeight() {
+    const standalone = navigator.standalone || window.matchMedia('(display-mode: standalone)').matches;
+    let gap = 0;
+    if (standalone && screen.width && screen.height) {
+      const landscape = window.matchMedia('(orientation: landscape)').matches;
+      const full = landscape ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height);
+      gap = full - window.innerHeight;
+      if (gap < 0 || gap > 100) gap = 0; // only the small iOS shortfall, never split-screen windows
+    }
+    document.documentElement.style.setProperty('--gap', `${gap}px`);
+    if (window.gcmap) window.gcmap.resize();
+  }
+  fixStandaloneHeight();
+  window.addEventListener('resize', fixStandaloneHeight);
+  window.addEventListener('orientationchange', () => setTimeout(fixStandaloneHeight, 300));
+
   // ---- map data sources ------------------------------------------------------
   const protocol = new pmtiles.Protocol();
   maplibregl.addProtocol('pmtiles', protocol.tile);
