@@ -15,6 +15,11 @@
   --shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+  /* Distance from the top of the screen to the first row of buttons. On iPhone the system blurs a band
+     below the status bar (clock/battery), so the buttons sit below that band; the map still runs to the top. */
+  --ui-top: calc(var(--safe-top) + 10px);
+  /* Extra height iOS leaves blank at the bottom of Home Screen apps (set by app.js; 0 elsewhere). */
+  --gap: 0px;
   color-scheme: light;
 }
 
@@ -22,24 +27,25 @@
 html, body { margin: 0; height: 100%; background: #efe9df; color: var(--ink);
   font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
-#map { position: fixed; inset: 0; }
+@supports (-webkit-touch-callout: none) {
+  /* iOS only: clear the blurred band under the status bar */
+  :root { --ui-top: calc(var(--safe-top) + 34px); }
+}
+#map { position: fixed; top: 0; left: 0; right: 0; height: calc(100% + var(--gap)); }
 button { font: inherit; color: inherit; cursor: pointer; }
 a { color: var(--accent); }
 .hidden { display: none !important; }
 .small { font-size: 13px; color: var(--muted); }
 
-/* Solid strip behind the iPhone status bar, so the map doesn't show (hazy) under the clock/battery. */
-#statusbar-bg { position: fixed; top: 0; left: 0; right: 0; height: var(--safe-top); background: #3d2f2a; z-index: 4; }
-
 /* short messages (GPS status etc.) */
-.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--safe-bottom) + 44px); z-index: 6;
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--safe-bottom) + 44px - var(--gap)); z-index: 6;
   width: min(92vw, 420px); background: rgba(31, 26, 23, 0.94); color: #fff; padding: 12px 40px 12px 14px;
   border-radius: 12px; box-shadow: var(--shadow); font-size: 14px; }
 .toast button { position: absolute; top: 4px; right: 6px; border: 0; background: transparent; color: #fff;
   font-size: 22px; width: 32px; height: 32px; }
 
 /* top bar */
-#topbar { position: fixed; top: calc(var(--safe-top) + 10px); left: 10px; right: 64px; display: flex;
+#topbar { position: fixed; top: var(--ui-top); left: 10px; right: 64px; display: flex;
   gap: 8px; align-items: center; flex-wrap: wrap; pointer-events: none; }
 #topbar > * { pointer-events: auto; }
 #title { background: rgba(251, 248, 243, 0.94); padding: 6px 12px; border-radius: 10px; font-weight: 650;
@@ -50,22 +56,22 @@ a { color: var(--accent); }
 .chip.warn { background: var(--warn); color: #fff; }
 
 /* tool buttons */
-#tools { position: fixed; right: 10px; top: calc(var(--safe-top) + 10px); display: flex; flex-direction: column; gap: 8px; }
+#tools { position: fixed; right: 10px; top: var(--ui-top); display: flex; flex-direction: column; gap: 8px; }
 .tool { width: 44px; height: 44px; border: 0; border-radius: 10px; background: rgba(251, 248, 243, 0.96);
   box-shadow: var(--shadow); display: grid; place-items: center; }
 .tool svg { width: 22px; height: 22px; fill: var(--ink); }
-.maplibregl-ctrl-top-right { top: calc(var(--safe-top) + 112px); }
+.maplibregl-ctrl-top-right { top: calc(var(--ui-top) + 102px); }
 .maplibregl-ctrl-group button { width: 44px; height: 44px; }
 .maplibregl-ctrl-group { border-radius: 10px !important; box-shadow: var(--shadow) !important; }
 .maplibregl-ctrl-bottom-left { bottom: var(--safe-bottom); }
 .maplibregl-ctrl-bottom-right { bottom: var(--safe-bottom); }
 
 /* bottom sheet + panels */
-.sheet, .panel { position: fixed; left: 0; right: 0; bottom: 0; background: var(--paper); box-shadow: var(--shadow);
+.sheet, .panel { position: fixed; left: 0; right: 0; bottom: calc(0px - var(--gap)); background: var(--paper); box-shadow: var(--shadow);
   border-radius: 16px 16px 0 0; padding: 14px 18px calc(var(--safe-bottom) + 16px); z-index: 5;
   max-height: 55vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 @media (min-width: 720px) {
-  .sheet, .panel { left: 12px; right: auto; bottom: 12px; width: 400px; border-radius: 14px; max-height: 70vh; }
+  .sheet, .panel { left: 12px; right: auto; bottom: calc(12px - var(--gap)); width: 400px; border-radius: 14px; max-height: 70vh; }
 }
 .sheet .grab { width: 40px; height: 4px; border-radius: 2px; background: var(--line); margin: -4px auto 8px; }
 .close { position: absolute; top: 8px; right: 10px; width: 36px; height: 36px; border: 0; background: transparent;
