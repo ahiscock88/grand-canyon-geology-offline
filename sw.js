@@ -1,6 +1,6 @@
 /* Service worker: keeps the app shell (code, style, fonts, unit text) available offline.
  * The large .pmtiles map files are NOT handled here; offline.js stores those. */
-const VERSION = '68ad60ae4c';
+const VERSION = 'cb4232a681';
 const SHELL_CACHE = `gcgeo-shell-${VERSION}`;
 const FILES = [
  "./",
