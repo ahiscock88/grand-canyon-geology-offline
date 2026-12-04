@@ -1,6 +1,25 @@
 /* Grand Canyon Geology — offline viewer. */
 (() => {
   const BASE = new URL('.', location.href).href;
+
+  // Testing aid: ?mockgps=LON,LAT fakes the device location; ?mockgps=denied / timeout fakes errors.
+  const mockgps = new URLSearchParams(location.search).get('mockgps');
+  if (mockgps) {
+    const [lon, lat] = mockgps.split(',').map(Number);
+    const fail = (cb, code) => setTimeout(() => cb && cb({ code, message: 'mock' }), 300);
+    const fake = {
+      getCurrentPosition(ok, err) { this.watchPosition(ok, err); },
+      watchPosition(ok, err) {
+        if (mockgps === 'denied') fail(err, 1);
+        else if (mockgps === 'timeout') fail(err, 3);
+        else setTimeout(() => ok({ coords: { longitude: lon, latitude: lat, accuracy: 15 }, timestamp: Date.now() }), 300);
+        return 1;
+      },
+      clearWatch() {},
+    };
+    Object.defineProperty(navigator, 'geolocation', { value: fake, configurable: true });
+    Object.defineProperty(navigator, 'permissions', { value: undefined, configurable: true });
+  }
   const $ = (id) => document.getElementById(id);
   const PREFS_KEY = 'gcgeo-prefs';
 
@@ -43,12 +62,15 @@
     window.gcmap = map;
 
     map.addControl(new maplibregl.NavigationControl({ showZoom: false, visualizePitch: false }), 'top-right');
-    map.addControl(new maplibregl.GeolocateControl({
-      positionOptions: { enableHighAccuracy: true },
+    const geolocate = new maplibregl.GeolocateControl({
+      // A time limit so a slow GPS fix reports an error instead of spinning forever.
+      positionOptions: { enableHighAccuracy: true, timeout: 20000, maximumAge: 15000 },
       trackUserLocation: true,
       showAccuracyCircle: true,
       fitBoundsOptions: { maxZoom: 14 },
-    }), 'top-right');
+    });
+    map.addControl(geolocate, 'top-right');
+    wireGeolocateMessages(map, geolocate);
     map.addControl(new maplibregl.ScaleControl({ unit: 'imperial', maxWidth: 110 }), 'bottom-left');
 
     map.on('styleimagemissing', (e) => {
@@ -75,6 +97,49 @@
   }).catch((err) => {
     $('map').innerHTML = `<p style="padding:80px 20px">The map could not start: ${String(err.message || err)}</p>`;
   });
+
+  // ---- GPS messages ------------------------------------------------------------------
+  const COVERAGE = { west: -114.0008, south: 35.4959, east: -111.0007, north: 36.5 };
+  let toastTimer;
+  function toast(msg, ms = 9000) {
+    const t = $('toast');
+    t.textContent = msg;
+    const close = document.createElement('button');
+    close.type = 'button'; close.textContent = '×'; close.setAttribute('aria-label', 'Dismiss');
+    close.addEventListener('click', () => t.classList.add('hidden'));
+    t.appendChild(close);
+    t.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.add('hidden'), ms);
+  }
+  function milesToCoverage(lon, lat) {
+    // distance from the point to the nearest edge of the mapped rectangle (0 if inside)
+    const cLon = Math.min(Math.max(lon, COVERAGE.west), COVERAGE.east);
+    const cLat = Math.min(Math.max(lat, COVERAGE.south), COVERAGE.north);
+    return maplibregl.LngLat.convert([lon, lat]).distanceTo(maplibregl.LngLat.convert([cLon, cLat])) / 1609.344;
+  }
+  function wireGeolocateMessages(map, geolocate) {
+    let shownOutside = false;
+    geolocate.on('outofmaxbounds', (e) => {
+      if (shownOutside) return; // the watch keeps firing; tell the user once per session of tracking
+      shownOutside = true;
+      const { longitude, latitude } = e.coords;
+      const mi = Math.round(milesToCoverage(longitude, latitude));
+      toast(`GPS is working: you're about ${mi.toLocaleString()} miles outside the map area. ` +
+        'Your location dot will appear when you are within it.', 12000);
+      geolocate.trigger(); // stop tracking so the button doesn't sit in its spinning/error state
+    });
+    geolocate.on('geolocate', () => { shownOutside = false; });
+    geolocate.on('trackuserlocationend', () => { /* user turned tracking off */ });
+    geolocate.on('error', (err) => {
+      const msg = {
+        1: 'Location permission is off. On iPhone: Settings → Privacy & Security → Location Services → Safari Websites → While Using.',
+        2: 'Your location is not available right now. Make sure Location Services is on.',
+        3: 'Still waiting for a GPS fix. It can take a minute, especially indoors or in deep canyons — try where you can see more sky.',
+      }[err.code] || 'Could not get your location.';
+      toast(msg, 12000);
+    });
+  }
 
   function ballBarIcon() {
     const s = 2, w = 10 * s, h = 12 * s;
