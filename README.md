@@ -15,14 +15,6 @@
 An offline viewer for Ryan Clark's compilation of the USGS (Billingsley et al.) geologic maps of the Grand Canyon.
 It works like his site: tap a colored area to read the unit description. Once downloaded, it works with no signal.
 
-## Run it on this Mac
-
-```bash
-python3 gcgeo-pwa/serve.py
-```
-
-Then open http://localhost:8765/. (`serve.py` is a small server with the Range-request support the map files need.)
-
 ## What's in `app/`
 
 | Path | What | Size |
@@ -44,9 +36,6 @@ Then open http://localhost:8765/. (`serve.py` is a small server with the Range-r
 2. **Map data** (130 MB) is saved only when you tap **Not saved for offline → Download for offline use**.
    It goes into the browser's private file storage (OPFS), or the Cache API on browsers without it.
 3. The map always reads the saved copy first and falls back to the network.
-
-Tested here: download, then server shut down, full reload, and panning to areas never viewed — all worked.
-**Not yet tested on an iPhone.**
 
 ## Live site and updating it
 
