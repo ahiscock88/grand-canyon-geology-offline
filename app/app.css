@@ -1,0 +1,82 @@
+@font-face {
+  font-family: "FGDCGeoAge";
+  src: url("fonts/fgdcgeoage.ttf") format("truetype");
+}
+
+:root {
+  --ink: #1f1a17;
+  --muted: #6b625a;
+  --paper: #fbf8f3;
+  --line: #e4ddd2;
+  --accent: #b4532a;
+  --accent-ink: #fff;
+  --ok: #2f7d4a;
+  --warn: #a5671a;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #efe9df; color: var(--ink);
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
+#map { position: fixed; inset: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--accent); }
+.hidden { display: none !important; }
+.small { font-size: 13px; color: var(--muted); }
+
+/* top bar */
+#topbar { position: fixed; top: calc(var(--safe-top) + 10px); left: 10px; right: 64px; display: flex;
+  gap: 8px; align-items: center; flex-wrap: wrap; pointer-events: none; }
+#topbar > * { pointer-events: auto; }
+#title { background: rgba(251, 248, 243, 0.94); padding: 6px 12px; border-radius: 10px; font-weight: 650;
+  box-shadow: var(--shadow); font-size: 15px; }
+.chip { border: 0; background: rgba(251, 248, 243, 0.94); padding: 6px 10px; border-radius: 999px; font-size: 13px;
+  font-weight: 600; box-shadow: var(--shadow); }
+.chip.ok { background: var(--ok); color: #fff; }
+.chip.warn { background: var(--warn); color: #fff; }
+
+/* tool buttons */
+#tools { position: fixed; right: 10px; top: calc(var(--safe-top) + 10px); display: flex; flex-direction: column; gap: 8px; }
+.tool { width: 44px; height: 44px; border: 0; border-radius: 10px; background: rgba(251, 248, 243, 0.96);
+  box-shadow: var(--shadow); display: grid; place-items: center; }
+.tool svg { width: 22px; height: 22px; fill: var(--ink); }
+.maplibregl-ctrl-top-right { top: calc(var(--safe-top) + 112px); }
+.maplibregl-ctrl-group button { width: 44px; height: 44px; }
+.maplibregl-ctrl-group { border-radius: 10px !important; box-shadow: var(--shadow) !important; }
+.maplibregl-ctrl-bottom-left { bottom: var(--safe-bottom); }
+.maplibregl-ctrl-bottom-right { bottom: var(--safe-bottom); }
+
+/* bottom sheet + panels */
+.sheet, .panel { position: fixed; left: 0; right: 0; bottom: 0; background: var(--paper); box-shadow: var(--shadow);
+  border-radius: 16px 16px 0 0; padding: 14px 18px calc(var(--safe-bottom) + 16px); z-index: 5;
+  max-height: 55vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+@media (min-width: 720px) {
+  .sheet, .panel { left: 12px; right: auto; bottom: 12px; width: 400px; border-radius: 14px; max-height: 70vh; }
+}
+.sheet .grab { width: 40px; height: 4px; border-radius: 2px; background: var(--line); margin: -4px auto 8px; }
+.close { position: absolute; top: 8px; right: 10px; width: 36px; height: 36px; border: 0; background: transparent;
+  font-size: 26px; line-height: 1; color: var(--muted); }
+.sheet-head { display: flex; gap: 12px; align-items: center; padding-right: 36px; }
+.sheet-head h2 { margin: 0; font-size: 18px; line-height: 1.25; }
+.unit-chip { font-family: "FGDCGeoAge", sans-serif; font-size: 18px; min-width: 52px; height: 40px; padding: 0 8px;
+  border-radius: 8px; display: grid; place-items: center; border: 1px solid rgba(0, 0, 0, 0.2); flex: none; }
+.sheet-body p { margin: 10px 0 0; }
+.panel h2 { margin: 0 0 10px; font-size: 18px; }
+.panel h3 { margin: 16px 0 6px; font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0;
+  border-bottom: 1px solid var(--line); }
+.row.check { justify-content: flex-start; }
+.row input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent); }
+.row input[type=range] { flex: 1; max-width: 200px; accent-color: var(--accent); }
+.legend div { display: flex; align-items: center; gap: 10px; padding: 3px 0; font-size: 14px; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+.primary, .secondary { border: 0; border-radius: 10px; padding: 11px 16px; font-weight: 650; }
+.primary { background: var(--accent); color: var(--accent-ink); }
+.primary:disabled { opacity: 0.5; }
+.secondary { background: #ece6dc; }
+.progress { height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; margin-top: 8px; }
+#progress-bar { height: 100%; width: 0; background: var(--accent); transition: width 0.2s; }

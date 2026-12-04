@@ -1,0 +1,5 @@
+build/*.pmtiles
+build/*.mbtiles
+build/*.geojsonl
+.DS_Store
+__pycache__/

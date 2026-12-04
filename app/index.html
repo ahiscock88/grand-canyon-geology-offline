@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Grand Canyon Geology</title>
+  <meta name="description" content="Offline geologic map of the Grand Canyon, from USGS maps compiled by Ryan Clark.">
+  <meta name="theme-color" content="#3d2f2a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GC Geology">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div id="map" aria-label="Geologic map"></div>
+
+  <div id="topbar">
+    <div id="title">Grand Canyon Geology</div>
+    <button id="offline-badge" class="chip" type="button" aria-haspopup="dialog">Checking…</button>
+  </div>
+
+  <div id="tools">
+    <button id="btn-layers" class="tool" type="button" aria-label="Layers" title="Layers">
+      <svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5Zm-7.6 8.2L2 12.4l10 5 10-5-2.4-1.2L12 15l-7.6-3.8Zm0 4L2 16.4l10 5 10-5-2.4-1.2L12 19l-7.6-3.8Z"/></svg>
+    </button>
+    <button id="btn-info" class="tool" type="button" aria-label="About" title="About">
+      <svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z"/></svg>
+    </button>
+  </div>
+
+  <!-- Unit description sheet -->
+  <section id="sheet" class="sheet hidden" aria-live="polite">
+    <div class="grab"></div>
+    <button class="close" type="button" aria-label="Close">×</button>
+    <div class="sheet-head">
+      <div id="unit-chip" class="unit-chip"></div>
+      <h2 id="unit-name"></h2>
+    </div>
+    <div class="sheet-body">
+      <p id="unit-desc"></p>
+    </div>
+  </section>
+
+  <!-- Panels -->
+  <section id="panel-layers" class="panel hidden" role="dialog" aria-label="Layers">
+    <button class="close" type="button" aria-label="Close">×</button>
+    <h2>Layers</h2>
+    <label class="row">Geology opacity
+      <input id="opacity" type="range" min="0" max="100" value="90">
+    </label>
+    <label class="row check"><input type="checkbox" data-layers="hillshade" checked> Terrain shading</label>
+    <label class="row check"><input type="checkbox" data-layers="contact,fault,fault-approx,fault-concealed,normal-fault,normal-fault-approx,normal-fault-concealed,reverse-fault,normal-fault-ball" checked> Contacts &amp; faults</label>
+    <label class="row check"><input type="checkbox" data-layers="geolabels" checked> Unit labels</label>
+    <label class="row check"><input type="checkbox" data-layers="trails,trail-labels,roads-minor,roads-major-case,roads-major" checked> Roads &amp; trails</label>
+    <label class="row check"><input type="checkbox" data-layers="places,peaks,water-labels" checked> Place names</label>
+    <h3>Legend</h3>
+    <div class="legend">
+      <div><svg width="40" height="10"><line x1="0" y1="5" x2="40" y2="5" stroke="#1a1a1a" stroke-width="1"/></svg> Contact</div>
+      <div><svg width="40" height="10"><line x1="0" y1="5" x2="40" y2="5" stroke="#1a1a1a" stroke-width="2.2"/></svg> Fault</div>
+      <div><svg width="40" height="10"><line x1="0" y1="5" x2="40" y2="5" stroke="#1a1a1a" stroke-width="2.2" stroke-dasharray="12 4"/></svg> Fault, approximate</div>
+      <div><svg width="40" height="10"><line x1="0" y1="5" x2="40" y2="5" stroke="#1a1a1a" stroke-width="2.2" stroke-dasharray="2 4"/></svg> Fault, concealed</div>
+      <div><svg width="40" height="14"><line x1="0" y1="10" x2="40" y2="10" stroke="#1a1a1a" stroke-width="2.2"/><line x1="20" y1="10" x2="20" y2="4" stroke="#1a1a1a" stroke-width="1.5"/><circle cx="20" cy="3" r="2.2" fill="#1a1a1a"/></svg> Normal fault (ball on downthrown side)</div>
+      <div><svg width="40" height="10"><line x1="0" y1="5" x2="40" y2="5" stroke="#7a3b12" stroke-width="2" stroke-dasharray="6 3"/></svg> Trail</div>
+    </div>
+  </section>
+
+  <section id="panel-offline" class="panel hidden" role="dialog" aria-label="Offline map">
+    <button class="close" type="button" aria-label="Close">×</button>
+    <h2>Offline map</h2>
+    <p id="offline-text"></p>
+    <div id="progress" class="progress hidden"><div id="progress-bar"></div></div>
+    <p id="progress-text" class="small"></p>
+    <div class="actions">
+      <button id="btn-download" class="primary" type="button">Download for offline use</button>
+      <button id="btn-remove" class="secondary hidden" type="button">Remove offline data</button>
+    </div>
+    <p id="storage-text" class="small"></p>
+    <p class="small" id="ios-tip">On iPhone: add this page to your Home Screen (Share → Add to Home Screen) and download from there. Data saved by a plain Safari tab can be cleared after a week without use.</p>
+  </section>
+
+  <section id="panel-info" class="panel hidden" role="dialog" aria-label="About">
+    <button class="close" type="button" aria-label="Close">×</button>
+    <h2>About this map</h2>
+    <p><strong>This is Ryan Clark's map.</strong> He compiled the geologic data, wrote the unit descriptions, chose the colors and designed the map style. See his project at <a href="https://github.com/rclark/grand-canyon-geology" target="_blank" rel="noopener">github.com/rclark/grand-canyon-geology</a> and his <a href="https://rclark.github.io/grand-canyon-geology/" target="_blank" rel="noopener">online map</a>. This app only repackages his work for offline use. Please send corrections about the geology to <a href="https://github.com/rclark/grand-canyon-geology/issues" target="_blank" rel="noopener">his issue tracker</a>.</p>
+    <p>Geologic mapping by <strong>George Billingsley and others, U.S. Geological Survey</strong>, from six 30′×60′ quadrangle maps: Mount Trumbull, Grand Canyon, Valle, Cameron, Peach Springs and Tuba City.</p>
+    <p>Background map © OpenStreetMap contributors (via Protomaps). Terrain from Mapzen/Tilezen terrain tiles on AWS Open Data.</p>
+    <p class="small"><strong>Coverage:</strong> 35.5°N–36.5°N, 111°W–114°W. Lees Ferry and upper Marble Canyon (north of 36°30′) are not covered by the source maps.</p>
+    <p class="small">Tap any colored area to read the unit description. Not for navigation; check official sources for trail conditions.</p>
+    <p class="small" id="version"></p>
+  </section>
+
+  <script src="vendor/maplibre-gl.js"></script>
+  <script src="vendor/pmtiles.js"></script>
+  <script src="offline.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

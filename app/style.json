@@ -1,0 +1,1484 @@
+{
+ "version": 8,
+ "name": "Grand Canyon Geology (offline)",
+ "glyphs": "__BASE__fonts/{fontstack}/{range}.pbf",
+ "sources": {
+  "geology": {
+   "type": "vector",
+   "url": "pmtiles://__BASE__data/geology.pmtiles",
+   "attribution": "Geologic map compiled by <a href=\"https://github.com/rclark/grand-canyon-geology\" target=\"_blank\">Ryan Clark</a> from USGS maps by G. Billingsley et al."
+  },
+  "basemap": {
+   "type": "vector",
+   "url": "pmtiles://__BASE__data/basemap.pmtiles",
+   "attribution": "\u00a9 OpenStreetMap contributors \u00b7 Protomaps"
+  },
+  "terrain": {
+   "type": "raster-dem",
+   "url": "pmtiles://__BASE__data/terrain.pmtiles",
+   "encoding": "terrarium",
+   "tileSize": 256,
+   "attribution": "Terrain: Mapzen/AWS Open Data"
+  }
+ },
+ "layers": [
+  {
+   "id": "background",
+   "type": "background",
+   "paint": {
+    "background-color": "#efe9df"
+   }
+  },
+  {
+   "id": "earth",
+   "type": "fill",
+   "source": "basemap",
+   "source-layer": "earth",
+   "paint": {
+    "fill-color": "#efe9df"
+   }
+  },
+  {
+   "id": "geopolys",
+   "type": "fill",
+   "source": "geology",
+   "source-layer": "geopolys",
+   "paint": {
+    "fill-color": [
+     "match",
+     [
+      "get",
+      "unit"
+     ],
+     "_ba",
+     "#ffebeb",
+     "_m",
+     "#ebebcc",
+     "_t",
+     "#ffb3cc",
+     "Dtb",
+     "#664dff",
+     "*Ms",
+     "#99ebde",
+     "Jc",
+     "#ccffde",
+     "Je",
+     "#cccc00",
+     "Jk",
+     "#99de99",
+     "Jkn",
+     "#b3ff99",
+     "Jks",
+     "#80ffde",
+     "Jm",
+     "#99decc",
+     "Jn",
+     "#ccff80",
+     "Kd",
+     "#ccff4d",
+     "Km",
+     "#b3eb80",
+     "Mr",
+     "#b3b3ff",
+     "Ms",
+     "#dedeff",
+     "Pc",
+     "#deff00",
+     "Pe",
+     "#4dccff",
+     "Pep",
+     "#4debff",
+     "Ph",
+     "#4dffde",
+     "Pk",
+     "#deffff",
+     "Pkf",
+     "#ccebff",
+     "Pkh",
+     "#deffff",
+     "Pt",
+     "#99ebff",
+     "Ptb",
+     "#cc80ff",
+     "Ptw",
+     "#4db3ff",
+     "QTa",
+     "#ff804d",
+     "QTab",
+     "#eb994d",
+     "QTae",
+     "#de9980",
+     "QTai",
+     "#ccb3ff",
+     "QTap",
+     "#ebcc66",
+     "QTb",
+     "#ebb3ff",
+     "QTd",
+     "#ebff99",
+     "QTes",
+     "#ebb34d",
+     "QTg",
+     "#eb9900",
+     "QTg4",
+     "#ffb366",
+     "QTg5",
+     "#eb9900",
+     "QTg6",
+     "#d6c299",
+     "QTg7",
+     "#d1b34d",
+     "QTi",
+     "#eb66ff",
+     "QTp",
+     "#eb6699",
+     "Qa",
+     "#ffff80",
+     "Qa1",
+     "#ffebb3",
+     "Qa2",
+     "#dedeb3",
+     "Qa3",
+     "#ffcc80",
+     "Qae",
+     "#ebcc4d",
+     "Qaf",
+     "#cc6600",
+     "Qao",
+     "#ffcc80",
+     "Qay",
+     "#ffebb3",
+     "Qb",
+     "#cc80ff",
+     "Qb1",
+     "#ff99cc",
+     "Qb6375",
+     "#de4d66",
+     "Qb6457",
+     "#de4deb",
+     "Qb6588",
+     "#cc6699",
+     "Qb6646",
+     "#b399eb",
+     "Qbf",
+     "#ccb3ff",
+     "Qbmb",
+     "#de804d",
+     "Qbmp",
+     "#deb366",
+     "Qbt",
+     "#ebccff",
+     "Qcbb",
+     "#ffccff",
+     "Qcbi",
+     "#cc80de",
+     "Qcbp",
+     "#eb80b3",
+     "Qd",
+     "#ffff80",
+     "Qdb",
+     "#ebff00",
+     "Qdl",
+     "#ff9999",
+     "Qdlu",
+     "#deccb3",
+     "Qdm",
+     "#ffb366",
+     "Qdp",
+     "#ebccb3",
+     "Qec",
+     "#eb9966",
+     "Qes",
+     "#ffebcc",
+     "Qf",
+     "#ebeb4d",
+     "Qg1",
+     "#ffde66",
+     "Qg2",
+     "#ebcc80",
+     "Qg3",
+     "#ffb34d",
+     "Qgo",
+     "#ebcc80",
+     "Qgrb",
+     "#ebebe8",
+     "Qgrp",
+     "#deb3b3",
+     "Qgy",
+     "#ffde66",
+     "Qhb",
+     "#ffccb3",
+     "Qhp",
+     "red",
+     "Qi",
+     "#ff00ff",
+     "Qi1",
+     "#ff0066",
+     "Qkrb",
+     "#b366ff",
+     "Qkrp",
+     "#cc80ff",
+     "Ql",
+     "#decc99",
+     "Qlb",
+     "#ffccde",
+     "Qlp",
+     "#ff80b3",
+     "Qlsb",
+     "#ff80ff",
+     "Qlsp",
+     "red",
+     "Qltb",
+     "#ebccff",
+     "Qmb",
+     "#ffccff",
+     "Qmbi",
+     "#cc80de",
+     "Qmcb",
+     "#cc99cc",
+     "Qmlp",
+     "#cc6699",
+     "Qmp",
+     "#eb80b3",
+     "Qmrb",
+     "#de804d",
+     "Qmrp",
+     "#deb366",
+     "Qp",
+     "#cc80b3",
+     "Qp1",
+     "#ff6699",
+     "Qp6375",
+     "#eb6699",
+     "Qp6457",
+     "#eb66ff",
+     "Qp6588",
+     "#de80b3",
+     "Qp6646",
+     "#ccb3ff",
+     "Qps",
+     "#deff99",
+     "Qpvb",
+     "#eb664d",
+     "Qpvp",
+     "#eb9966",
+     "Qr",
+     "#ffcc99",
+     "Qs",
+     "#ffffb3",
+     "Qsb",
+     "#ff99cc",
+     "Qsc",
+     "#ebebeb",
+     "Qsd",
+     "#ebff00",
+     "Qsfp",
+     "#ffdeeb",
+     "Qslr",
+     "#996699",
+     "Qsp",
+     "#ff6699",
+     "Qss",
+     "#deb3b3",
+     "Qt",
+     "#ffff00",
+     "Qtb",
+     "#ffde80",
+     "Qtg",
+     "#fffaad",
+     "Qti",
+     "#ff0080",
+     "Qtp",
+     "red",
+     "Qtr",
+     "#ffff00",
+     "Qv",
+     "#ffff80",
+     "Qwb",
+     "#b399eb",
+     "Qyab",
+     "#ff80ff",
+     "Qyap",
+     "#de4dde",
+     "Qyb",
+     "#ebebeb",
+     "Qyp",
+     "#deb3b3",
+     "T227i",
+     "#ff004d",
+     "T2i",
+     "#cc0066",
+     "^c",
+     "#99ffcc",
+     "^co",
+     "#99eb4d",
+     "^cp",
+     "#99ffcc",
+     "^cs",
+     "#99cccc",
+     "^m",
+     "#deff66",
+     "^mhm",
+     "#80de80",
+     "^ms",
+     "#4dffb3",
+     "^mss",
+     "#80ff66",
+     "^mw",
+     "#b3ffb3",
+     "Tao",
+     "#deeb99",
+     "Tay",
+     "#cceb99",
+     "Tb",
+     "#de80cc",
+     "Tba",
+     "#ffdeeb",
+     "Tbb",
+     "#cccceb",
+     "Tbi",
+     "#cc9966",
+     "Tbmb",
+     "#ffb3de",
+     "Tbmi",
+     "#ff4dde",
+     "Tbpb",
+     "#eb664d",
+     "Tc",
+     "#cc99b3",
+     "Teb",
+     "#cc4dff",
+     "Tei",
+     "#9900ff",
+     "Tep",
+     "#de80ff",
+     "Tg",
+     "#ebff00",
+     "Tgb",
+     "#ff99ff",
+     "Tgc",
+     "#99eb4d",
+     "Tgg",
+     "#99ccff",
+     "Tgi",
+     "#eb4dff",
+     "Tgl",
+     "#ebde00",
+     "Tgp",
+     "#cc66cc",
+     "Tgr",
+     "#99ff00",
+     "Tgs",
+     "#999999",
+     "Tgx",
+     "#ccff4d",
+     "Thma",
+     "#cccceb",
+     "Ths",
+     "#b3eb80",
+     "Ti",
+     "#ff00ff",
+     "Tmb",
+     "#b399de",
+     "Tmi",
+     "#b380cc",
+     "Tmlb",
+     "#9980cc",
+     "Tocb",
+     "#de4deb",
+     "Tp",
+     "#cccccc",
+     "Tp6i",
+     "#ff4d4d",
+     "Tpb",
+     "#ebb3eb",
+     "Tpi",
+     "#996699",
+     "Tpkb",
+     "#cc66eb",
+     "Tpki",
+     "#b34dde",
+     "Tpp",
+     "#cc99cc",
+     "Tr",
+     "#b380cc",
+     "Trb",
+     "#cc99b3",
+     "Tri",
+     "#de4d00",
+     "Trm",
+     "#deff66",
+     "Ts",
+     "#ebeb99",
+     "Ts1",
+     "#ebeb99",
+     "Ts2",
+     "#deb380",
+     "Tsb",
+     "#cccc99",
+     "Tsgb",
+     "#b38080",
+     "Tsgi",
+     "#b34d80",
+     "Tsi",
+     "#cc9966",
+     "Tsp",
+     "#eb80eb",
+     "Tv",
+     "#eb6600",
+     "Tvi",
+     "#cc80ff",
+     "Twb",
+     "#ffb3ff",
+     "Twi",
+     "#ff4dff",
+     "Tyb",
+     "#de80cc",
+     "Tyi",
+     "#cc9966",
+     "Typ",
+     "#cccccc",
+     "Xbr",
+     "#669900",
+     "Xc",
+     "#b366ff",
+     "Xdg",
+     "#ff4d66",
+     "Xec",
+     "#ff0000",
+     "Xg",
+     "#ff9900",
+     "Xgd",
+     "#ffcc00",
+     "Xgr",
+     "#ff6600",
+     "Xm",
+     "#eb0080",
+     "Xo",
+     "#990000",
+     "Xr",
+     "#99b34d",
+     "Xs",
+     "#ff66b3",
+     "Xu",
+     "#deebb3",
+     "Xum",
+     "#009900",
+     "Xv",
+     "#ebb3ff",
+     "YZn",
+     "#dfb2b2",
+     "Yb",
+     "#b3b300",
+     "Yc",
+     "#ffbfff",
+     "Yd",
+     "#ebcc4d",
+     "Ydc",
+     "#d6d6d6",
+     "Yde",
+     "#b2b2b2",
+     "Ydo",
+     "#7f7f7f",
+     "Yds",
+     "#656565",
+     "Yg",
+     "#ff9900",
+     "Yh",
+     "#b34d66",
+     "Yi",
+     "#ff4dff",
+     "Ys",
+     "#ffb366",
+     "Zgcc",
+     "#d6c29e",
+     "Zgd",
+     "#d0b2e7",
+     "Zgj",
+     "#999999",
+     "Zgt",
+     "#d6b09e",
+     "Zka",
+     "#d7d79e",
+     "Zkcb",
+     "#b09454",
+     "Zkw",
+     "#c7d79e",
+     "Zs",
+     "#cc8a66",
+     "Water",
+     "#ebffff",
+     "#cccccc"
+    ],
+    "fill-opacity": 0.9,
+    "fill-antialias": false
+   }
+  },
+  {
+   "id": "hillshade",
+   "type": "hillshade",
+   "source": "terrain",
+   "paint": {
+    "hillshade-exaggeration": 0.55,
+    "hillshade-shadow-color": "rgba(0,0,0,0.55)",
+    "hillshade-highlight-color": "rgba(255,255,255,0.15)",
+    "hillshade-accent-color": "rgba(0,0,0,0.25)",
+    "hillshade-illumination-direction": 315
+   }
+  },
+  {
+   "id": "water",
+   "type": "fill",
+   "source": "basemap",
+   "source-layer": "water",
+   "filter": [
+    "==",
+    [
+     "geometry-type"
+    ],
+    "Polygon"
+   ],
+   "paint": {
+    "fill-color": "#7fb6d6",
+    "fill-opacity": 0.85
+   }
+  },
+  {
+   "id": "waterway",
+   "type": "line",
+   "source": "basemap",
+   "source-layer": "water",
+   "filter": [
+    "all",
+    [
+     "==",
+     [
+      "geometry-type"
+     ],
+     "LineString"
+    ],
+    [
+     "in",
+     [
+      "get",
+      "kind"
+     ],
+     [
+      "literal",
+      [
+       "river",
+       "canal"
+      ]
+     ]
+    ]
+   ],
+   "paint": {
+    "line-color": "#5c9cc4",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     8,
+     1,
+     14,
+     3
+    ]
+   }
+  },
+  {
+   "id": "stream",
+   "type": "line",
+   "source": "basemap",
+   "source-layer": "water",
+   "minzoom": 12,
+   "filter": [
+    "all",
+    [
+     "==",
+     [
+      "geometry-type"
+     ],
+     "LineString"
+    ],
+    [
+     "==",
+     [
+      "get",
+      "kind"
+     ],
+     "stream"
+    ]
+   ],
+   "paint": {
+    "line-color": "#5c9cc4",
+    "line-width": 0.8,
+    "line-opacity": 0.7
+   }
+  },
+  {
+   "id": "contact",
+   "type": "line",
+   "source": "geology",
+   "source-layer": "geolines",
+   "minzoom": 10.5,
+   "filter": [
+    "!",
+    [
+     "in",
+     [
+      "coalesce",
+      [
+       "get",
+       "fgdc"
+      ],
+      ""
+     ],
+     [
+      "literal",
+      [
+       "2.1.1",
+       "2.1.3",
+       "2.1.7",
+       "2.2.1",
+       "2.2.3",
+       "2.2.7",
+       "2.8.1",
+       "2.8.3",
+       "2.8.7"
+      ]
+     ]
+    ]
+   ],
+   "layout": {
+    "line-join": "round"
+   },
+   "paint": {
+    "line-color": "#1a1a1a",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     11,
+     0.4,
+     15,
+     0.9
+    ],
+    "line-opacity": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     10.5,
+     0,
+     12,
+     0.55,
+     13,
+     0.9
+    ]
+   }
+  },
+  {
+   "id": "fault",
+   "type": "line",
+   "source": "geology",
+   "source-layer": "geolines",
+   "filter": [
+    "in",
+    [
+     "get",
+     "fgdc"
+    ],
+    [
+     "literal",
+     [
+      "2.1.1"
+     ]
+    ]
+   ],
+   "layout": {
+    "line-join": "round"
+   },
+   "paint": {
+    "line-color": "#1a1a1a",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     8,
+     0.6,
+     11,
+     1.1,
+     15,
+     2
+    ]
+   }
+  },
+  {
+   "id": "fault-approx",
+   "type": "line",
+   "source": "geology",
+   "source-layer": "geolines",
+   "filter": [
+    "in",
+    [
+     "get",
+     "fgdc"
+    ],
+    [
+     "literal",
+     [
+      "2.1.3"
+     ]
+    ]
+   ],
+   "layout": {
+    "line-join": "round"
+   },
+   "paint": {
+    "line-color": "#1a1a1a",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     8,
+     0.6,
+     11,
+     1.1,
+     15,
+     2
+    ],
+    "line-dasharray": [
+     6,
+     2
+    ]
+   }
+  },
+  {
+   "id": "fault-concealed",
+   "type": "line",
+   "source": "geology",
+   "source-layer": "geolines",
+   "filter": [
+    "in",
+    [
+     "get",
+     "fgdc"
+    ],
+    [
+     "literal",
+     [
+      "2.1.7"
+     ]
+    ]
+   ],
+   "layout": {
+    "line-join": "round"
+   },
+   "paint": {
+    "line-color": "#1a1a1a",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     8,
+     0.6,
+     11,
+     1.1,
+     15,
+     2
+    ],
+    "line-dasharray": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "normal-fault",
+   "type": "line",
+   "source": "geology",
+   "source-layer": "geolines",
+   "filter": [
+    "in",
+    [
+     "get",
+     "fgdc"
+    ],
+    [
+     "literal",
+     [
+      "2.2.1"
+     ]
+    ]
+   ],
+   "layout": {
+    "line-join": "round"
+   },
+   "paint": {
+    "line-color": "#1a1a1a",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     8,
+     0.6,
+     11,
+     1.1,
+     15,
+     2
+    ]
+   }
+  },
+  {
+   "id": "normal-fault-approx",
+   "type": "line",
+   "source": "geology",
+   "source-layer": "geolines",
+   "filter": [
+    "in",
+    [
+     "get",
+     "fgdc"
+    ],
+    [
+     "literal",
+     [
+      "2.2.3"
+     ]
+    ]
+   ],
+   "layout": {
+    "line-join": "round"
+   },
+   "paint": {
+    "line-color": "#1a1a1a",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     8,
+     0.6,
+     11,
+     1.1,
+     15,
+     2
+    ],
+    "line-dasharray": [
+     6,
+     2
+    ]
+   }
+  },
+  {
+   "id": "normal-fault-concealed",
+   "type": "line",
+   "source": "geology",
+   "source-layer": "geolines",
+   "filter": [
+    "in",
+    [
+     "get",
+     "fgdc"
+    ],
+    [
+     "literal",
+     [
+      "2.2.7"
+     ]
+    ]
+   ],
+   "layout": {
+    "line-join": "round"
+   },
+   "paint": {
+    "line-color": "#1a1a1a",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     8,
+     0.6,
+     11,
+     1.1,
+     15,
+     2
+    ],
+    "line-dasharray": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "reverse-fault",
+   "type": "line",
+   "source": "geology",
+   "source-layer": "geolines",
+   "filter": [
+    "in",
+    [
+     "get",
+     "fgdc"
+    ],
+    [
+     "literal",
+     [
+      "2.8.1",
+      "2.8.3",
+      "2.8.7"
+     ]
+    ]
+   ],
+   "layout": {
+    "line-join": "round"
+   },
+   "paint": {
+    "line-color": "#1a1a1a",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     8,
+     1,
+     15,
+     2.6
+    ]
+   }
+  },
+  {
+   "id": "normal-fault-ball",
+   "type": "symbol",
+   "source": "geology",
+   "source-layer": "geolines",
+   "minzoom": 12.5,
+   "filter": [
+    "in",
+    [
+     "get",
+     "fgdc"
+    ],
+    [
+     "literal",
+     [
+      "2.2.1",
+      "2.2.3",
+      "2.2.7"
+     ]
+    ]
+   ],
+   "layout": {
+    "icon-image": "ball-bar",
+    "symbol-placement": "line",
+    "symbol-spacing": 70,
+    "icon-offset": [
+     0,
+     -4
+    ],
+    "icon-allow-overlap": true,
+    "icon-ignore-placement": true
+   }
+  },
+  {
+   "id": "selected-unit",
+   "type": "line",
+   "source": "geology",
+   "source-layer": "geopolys",
+   "filter": [
+    "==",
+    [
+     "get",
+     "unit"
+    ],
+    "__none__"
+   ],
+   "paint": {
+    "line-color": "#ffde00",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     9,
+     1.5,
+     14,
+     3.5
+    ]
+   }
+  },
+  {
+   "id": "trails",
+   "type": "line",
+   "source": "basemap",
+   "source-layer": "roads",
+   "minzoom": 11,
+   "filter": [
+    "==",
+    [
+     "get",
+     "kind"
+    ],
+    "path"
+   ],
+   "paint": {
+    "line-color": "#7a3b12",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     11,
+     0.8,
+     15,
+     1.8
+    ],
+    "line-dasharray": [
+     3,
+     1.5
+    ]
+   }
+  },
+  {
+   "id": "roads-minor",
+   "type": "line",
+   "source": "basemap",
+   "source-layer": "roads",
+   "minzoom": 11,
+   "filter": [
+    "in",
+    [
+     "get",
+     "kind"
+    ],
+    [
+     "literal",
+     [
+      "minor_road",
+      "other"
+     ]
+    ]
+   ],
+   "paint": {
+    "line-color": "#6b6b6b",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     11,
+     0.5,
+     15,
+     1.6
+    ]
+   }
+  },
+  {
+   "id": "roads-major-case",
+   "type": "line",
+   "source": "basemap",
+   "source-layer": "roads",
+   "filter": [
+    "in",
+    [
+     "get",
+     "kind"
+    ],
+    [
+     "literal",
+     [
+      "highway",
+      "major_road"
+     ]
+    ]
+   ],
+   "paint": {
+    "line-color": "#444",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     8,
+     1.6,
+     15,
+     5
+    ]
+   }
+  },
+  {
+   "id": "roads-major",
+   "type": "line",
+   "source": "basemap",
+   "source-layer": "roads",
+   "filter": [
+    "in",
+    [
+     "get",
+     "kind"
+    ],
+    [
+     "literal",
+     [
+      "highway",
+      "major_road"
+     ]
+    ]
+   ],
+   "paint": {
+    "line-color": "#fff6d8",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     8,
+     0.8,
+     15,
+     3
+    ]
+   }
+  },
+  {
+   "id": "geolabels",
+   "type": "symbol",
+   "source": "geology",
+   "source-layer": "geolabels",
+   "minzoom": 10.5,
+   "layout": {
+    "text-field": [
+     "get",
+     "unit"
+    ],
+    "text-font": [
+     "FGDCGeoAge Regular"
+    ],
+    "text-size": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     11,
+     10,
+     15,
+     14
+    ],
+    "symbol-sort-key": [
+     "-",
+     0,
+     [
+      "get",
+      "area"
+     ]
+    ],
+    "text-padding": 6
+   },
+   "paint": {
+    "text-color": "#222",
+    "text-halo-color": "rgba(255,255,255,0.75)",
+    "text-halo-width": 1.2
+   }
+  },
+  {
+   "id": "trail-labels",
+   "type": "symbol",
+   "source": "basemap",
+   "source-layer": "roads",
+   "minzoom": 13,
+   "filter": [
+    "all",
+    [
+     "==",
+     [
+      "get",
+      "kind"
+     ],
+     "path"
+    ],
+    [
+     "has",
+     "name"
+    ]
+   ],
+   "layout": {
+    "symbol-placement": "line",
+    "text-field": [
+     "coalesce",
+     [
+      "get",
+      "name:en"
+     ],
+     [
+      "get",
+      "name"
+     ]
+    ],
+    "text-font": [
+     "Noto Sans Italic"
+    ],
+    "text-size": 11
+   },
+   "paint": {
+    "text-color": "#7a3b12",
+    "text-halo-color": "#fff",
+    "text-halo-width": 1.2
+   }
+  },
+  {
+   "id": "water-labels",
+   "type": "symbol",
+   "source": "basemap",
+   "source-layer": "water",
+   "minzoom": 10,
+   "filter": [
+    "all",
+    [
+     "==",
+     [
+      "geometry-type"
+     ],
+     "LineString"
+    ],
+    [
+     "has",
+     "name"
+    ],
+    [
+     "any",
+     [
+      "==",
+      [
+       "get",
+       "kind"
+      ],
+      "river"
+     ],
+     [
+      ">=",
+      [
+       "zoom"
+      ],
+      13
+     ]
+    ]
+   ],
+   "layout": {
+    "symbol-placement": "line",
+    "text-field": [
+     "coalesce",
+     [
+      "get",
+      "name:en"
+     ],
+     [
+      "get",
+      "name"
+     ]
+    ],
+    "text-font": [
+     "Noto Sans Italic"
+    ],
+    "text-size": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     10,
+     11,
+     14,
+     13
+    ],
+    "symbol-spacing": 400
+   },
+   "paint": {
+    "text-color": "#1d5d8a",
+    "text-halo-color": "rgba(255,255,255,0.85)",
+    "text-halo-width": 1.4
+   }
+  },
+  {
+   "id": "peaks",
+   "type": "symbol",
+   "source": "basemap",
+   "source-layer": "pois",
+   "minzoom": 11,
+   "filter": [
+    "all",
+    [
+     "in",
+     [
+      "get",
+      "kind"
+     ],
+     [
+      "literal",
+      [
+       "peak",
+       "viewpoint",
+       "cliff",
+       "saddle"
+      ]
+     ]
+    ],
+    [
+     "has",
+     "name"
+    ]
+   ],
+   "layout": {
+    "icon-image": "peak",
+    "text-field": [
+     "coalesce",
+     [
+      "get",
+      "name:en"
+     ],
+     [
+      "get",
+      "name"
+     ]
+    ],
+    "text-font": [
+     "Noto Sans Medium"
+    ],
+    "text-size": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     11,
+     10,
+     15,
+     13
+    ],
+    "text-anchor": "left",
+    "text-offset": [
+     0.6,
+     0
+    ],
+    "text-optional": true
+   },
+   "paint": {
+    "text-color": "#3a2a1a",
+    "text-halo-color": "rgba(255,255,255,0.85)",
+    "text-halo-width": 1.4
+   }
+  },
+  {
+   "id": "places",
+   "type": "symbol",
+   "source": "basemap",
+   "source-layer": "places",
+   "filter": [
+    "in",
+    [
+     "get",
+     "kind"
+    ],
+    [
+     "literal",
+     [
+      "locality",
+      "neighbourhood",
+      "macrohood"
+     ]
+    ]
+   ],
+   "layout": {
+    "text-field": [
+     "coalesce",
+     [
+      "get",
+      "name:en"
+     ],
+     [
+      "get",
+      "name"
+     ]
+    ],
+    "text-font": [
+     "Noto Sans Medium"
+    ],
+    "text-size": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     8,
+     11,
+     14,
+     15
+    ]
+   },
+   "paint": {
+    "text-color": "#111",
+    "text-halo-color": "rgba(255,255,255,0.9)",
+    "text-halo-width": 1.6
+   }
+  }
+ ]
+}
