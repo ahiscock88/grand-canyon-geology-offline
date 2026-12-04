@@ -1,0 +1,17 @@
+{
+ "version": "31068dd32e",
+ "files": [
+  {
+   "name": "geology.pmtiles",
+   "size": 74808096
+  },
+  {
+   "name": "basemap.pmtiles",
+   "size": 26436073
+  },
+  {
+   "name": "terrain.pmtiles",
+   "size": 28774246
+  }
+ ]
+}
