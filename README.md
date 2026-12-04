@@ -48,6 +48,16 @@ Then open http://localhost:8765/. (`serve.py` is a small server with the Range-r
 Tested here: download, then server shut down, full reload, and panning to areas never viewed — all worked.
 **Not yet tested on an iPhone.**
 
+## Live site and updating it
+
+Live at **https://ahiscock88.github.io/grand-canyon-geology-offline/**, served by GitHub Pages from the
+`gh-pages` branch, which holds only the contents of `app/`. After changing anything in `app/`
+(and running `build/finalize.py`), commit on `main` and publish with:
+
+```bash
+git push origin main && git push origin $(git subtree split --prefix app):refs/heads/gh-pages --force
+```
+
 ## Putting it on your iPhone
 
 iOS only allows service workers and offline storage on **HTTPS** sites, so the app must be hosted somewhere,
